@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cadastrar Vaga</title>
+</head>
+
+<body style="background:#6f2dbd; font-family:Arial;">
+
+<div style="
+    max-width:500px;
+    margin:60px auto;
+    background:white;
+    padding:30px;
+    border-radius:16px;
+">
+
+    <h2 style="color:#6f2dbd;">Cadastrar nova vaga</h2>
+
+    {% if sucesso %}
+        <p style="color:#2a9d8f;"><strong>{{ sucesso }}</strong></p>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <p>
+            <strong>Título da vaga</strong><br>
+            <input type="text" name="titulo" required style="width:100%;">
+        </p>
+
+        <p>
+            <strong>Área</strong><br>
+            <select name="area" required style="width:100%;">
+                <option value="frontend">Front-end</option>
+                <option value="backend">Back-end</option>
+                <option value="fullstack">Full Stack</option>
+                <option value="dados">Dados</option>
+                <option value="devops">DevOps</option>
+                <option value="mobile">Mobile</option>
+            </select>
+        </p>
+
+        <p>
+            <strong>Descrição</strong><br>
+            <textarea name="descricao" required style="width:100%;"></textarea>
+        </p>
+
+        <button type="submit" style="
+            width:100%;
+            background:#6f2dbd;
+            color:white;
+            padding:10px;
+            border:none;
+            border-radius:10px;
+            font-size:16px;
+        ">
+            Cadastrar vaga
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

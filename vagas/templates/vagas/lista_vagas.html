@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vagas Disponíveis</title>
+</head>
+
+<body style="background:#f5f5f5; font-family:Arial;">
+
+    <div style="
+        max-width:900px;
+        margin:40px auto;
+        background:white;
+        padding:30px;
+        border-radius:16px;
+    ">
+
+        <h2 style="color:#6f2dbd; text-align:center;">
+            Vagas Disponíveis
+        </h2>
+
+        {% for vaga in vagas %}
+            <div style="
+                border:1px solid #ddd;
+                padding:20px;
+                margin-bottom:20px;
+                border-radius:12px;
+            ">
+
+                <h3 style="margin-bottom:5px;">
+                    {{ vaga.titulo }}
+                </h3>
+
+                <p>
+                    <strong>Empresa:</strong> {{ vaga.empresa.nome }} <br>
+                    <strong>Área:</strong> {{ vaga.get_area_display }}
+                </p>
+
+                <p style="color:#555;">
+                    {{ vaga.descricao }}
+                </p>
+
+            </div>
+        {% empty %}
+            <p style="text-align:center; margin-top:30px;">
+                Nenhuma vaga disponível no momento.
+            </p>
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>

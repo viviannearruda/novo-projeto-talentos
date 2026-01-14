@@ -1,0 +1,41 @@
+/* Fundo */
+body, #container, #header {
+    background-color: #6f2dbd !important;
+}
+
+/* Área branca central */
+#content {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 32px;
+    margin: 30px auto;
+    max-width: 1100px;
+}
+
+/* Cards (módulos) */
+.module {
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+    margin-bottom: 30px;
+}
+
+/* Título dos cards */
+.module caption,
+.module h2 {
+    background: #5b21b6;
+    color: #fff;
+    font-weight: 600;
+    padding: 14px 20px;
+}
+
+/* Links */
+a {
+    color: #6f2dbd;
+    font-weight: 500;
+}
+
+/* Botões Add / Change */
+.addlink, .changelink {
+    font-weight: 600;
+}
