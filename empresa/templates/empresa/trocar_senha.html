@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trocar senha</title>
+</head>
+
+<body style="background:#6f2dbd; font-family:Arial;">
+
+<div style="
+    max-width:400px;
+    margin:80px auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+">
+
+<h2 style="color:#6f2dbd;">🔐 Trocar senha</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <input type="password" name="senha_atual" placeholder="Senha atual" required style="width:100%; margin-bottom:10px;">
+    <input type="password" name="nova_senha" placeholder="Nova senha" required style="width:100%; margin-bottom:10px;">
+    <input type="password" name="confirmar" placeholder="Confirmar senha" required style="width:100%;">
+
+    {% if erro %}
+        <p style="color:red;">{{ erro }}</p>
+    {% endif %}
+
+    {% if sucesso %}
+        <p style="color:green;">{{ sucesso }}</p>
+    {% endif %}
+
+    <button type="submit" style="
+        width:100%;
+        background:#6f2dbd;
+        color:white;
+        padding:10px;
+        border:none;
+        border-radius:10px;
+        margin-top:15px;
+    ">
+        Salvar
+    </button>
+</form>
+
+</div>
+</body>
+</html>

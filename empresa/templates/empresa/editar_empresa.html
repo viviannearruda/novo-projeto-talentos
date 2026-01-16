@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Editar dados da empresa</title>
+</head>
+
+<body style="background:#6f2dbd; font-family:Arial; margin:0; padding:0;">
+
+<div style="
+    max-width:800px;
+    margin:60px auto;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+">
+
+    <h2 style="color:#6f2dbd;">✏️ Editar dados da empresa</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <!-- DADOS PRINCIPAIS -->
+        <h4 style="color:#6f2dbd;">Nome</h4>
+        <input type="text" name="nome" value="{{ empresa.nome }}" style="width:100%; margin-bottom:15px;">
+
+        <h4 style="color:#6f2dbd;">Descrição</h4>
+        <textarea name="descricao" style="width:100%; margin-bottom:20px;">{{ empresa.descricao }}</textarea>
+
+        <hr>
+
+        <!-- TELEFONES -->
+
+        {% for telefone in telefones %}
+<div style="
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:15px;
+">
+
+    <input type="hidden" name="telefone_id[]" value="{{ telefone.id }}">
+
+    <select name="tipo[]" style="height:36px;">
+        <option value="celular" {% if telefone.tipo == 'celular' %}selected{% endif %}>Celular</option>
+        <option value="fixo" {% if telefone.tipo == 'fixo' %}selected{% endif %}>Fixo</option>
+    </select>
+
+    <input type="text" name="ddd[]" value="{{ telefone.ddd }}" style="width:60px;">
+    <input type="text" name="numero[]" value="{{ telefone.numero }}" style="flex:1;">
+
+    <label style="
+        display:flex;
+        align-items:center;
+        gap:5px;
+        font-size:14px;
+        color:#6f2dbd;
+    ">
+        <input type="checkbox" name="remover_telefone[]" value="{{ telefone.id }}">
+        Remover
+    </label>
+</div>
+{% endfor %}
+
+
+        <!-- EMAILS -->
+        {% for email in emails %}
+<div style="
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:15px;
+">
+
+    <input type="hidden" name="email_id[]" value="{{ email.id }}">
+
+    <select name="tipo_email[]" style="height:36px;">
+        <option value="pessoal" {% if email.tipo == 'pessoal' %}selected{% endif %}>Pessoal</option>
+        <option value="corporativo" {% if email.tipo == 'corporativo' %}selected{% endif %}>Corporativo</option>
+    </select>
+
+    <input type="email" name="email[]" value="{{ email.email }}" style="flex:1;">
+
+    <label style="
+        display:flex;
+        align-items:center;
+        gap:5px;
+        font-size:14px;
+        color:#6f2dbd;
+    ">
+        <input type="checkbox" name="remover_email[]" value="{{ email.id }}">
+        Remover
+    </label>
+</div>
+{% endfor %}
+
+
+        <button type="submit" style="
+            width:100%;
+            background:#6f2dbd;
+            color:white;
+            padding:12px;
+            border:none;
+            border-radius:10px;
+            margin-top:20px;
+        ">
+            Salvar alterações
+        </button>
+    </form>
+
+</div>
+</body>
+</html>

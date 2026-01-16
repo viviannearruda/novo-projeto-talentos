@@ -1,52 +1,151 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Vagas Disponíveis</title>
+    <title>Minhas vagas</title>
 </head>
 
-<body style="background:#f5f5f5; font-family:Arial;">
+<body style="background:#6f2dbd; font-family:Arial; margin:0; padding:0;">
 
-    <div style="
-        max-width:900px;
-        margin:40px auto;
-        background:white;
-        padding:30px;
-        border-radius:16px;
-    ">
+<div style="
+    max-width:900px;
+    margin:60px auto;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+">
 
-        <h2 style="color:#6f2dbd; text-align:center;">
-            Vagas Disponíveis
-        </h2>
+    <h1 style="color:#6f2dbd;">📄 Minhas vagas</h1>
+    <p style="color:#666;">Gerencie as vagas da sua empresa</p>
 
-        {% for vaga in vagas %}
-            <div style="
-                border:1px solid #ddd;
-                padding:20px;
-                margin-bottom:20px;
-                border-radius:12px;
-            ">
+    <!-- FILTROS -->
+    <div style="margin:30px 0; display:flex; gap:12px; flex-wrap:wrap;">
 
-                <h3 style="margin-bottom:5px;">
+        <a href="/vagas/"
+           style="
+                padding:10px 18px;
+                border-radius:20px;
+                text-decoration:none;
+                background:{% if not status %}#6f2dbd{% else %}#ddd{% endif %};
+                color:{% if not status %}white{% else %}#333{% endif %};
+           ">
+            Todas
+        </a>
+
+        <a href="/vagas/?status=ativas"
+           style="
+                padding:10px 18px;
+                border-radius:20px;
+                text-decoration:none;
+                background:{% if status == 'ativas' %}#6f2dbd{% else %}#ddd{% endif %};
+                color:{% if status == 'ativas' %}white{% else %}#333{% endif %};
+           ">
+            Ativas
+        </a>
+
+        <a href="/vagas/?status=inativas"
+           style="
+                padding:10px 18px;
+                border-radius:20px;
+                text-decoration:none;
+                background:{% if status == 'inativas' %}#6f2dbd{% else %}#ddd{% endif %};
+                color:{% if status == 'inativas' %}white{% else %}#333{% endif %};
+           ">
+            Inativas
+        </a>
+
+    </div>
+
+    {% for vaga in vagas %}
+        <div style="
+            background:#faf7ff;
+            border-radius:18px;
+            padding:25px;
+            margin-bottom:25px;
+        ">
+
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="color:#6f2dbd; margin:0;">
                     {{ vaga.titulo }}
                 </h3>
 
-                <p>
-                    <strong>Empresa:</strong> {{ vaga.empresa.nome }} <br>
-                    <strong>Área:</strong> {{ vaga.get_area_display }}
-                </p>
-
-                <p style="color:#555;">
-                    {{ vaga.descricao }}
-                </p>
-
+                {% if vaga.ativa %}
+                    <span style="
+                        background:#2a9d8f;
+                        color:white;
+                        padding:6px 14px;
+                        border-radius:20px;
+                        font-size:14px;
+                    ">
+                        Ativa
+                    </span>
+                {% else %}
+                    <span style="
+                        background:#e63946;
+                        color:white;
+                        padding:6px 14px;
+                        border-radius:20px;
+                        font-size:14px;
+                    ">
+                        Inativa
+                    </span>
+                {% endif %}
             </div>
-        {% empty %}
-            <p style="text-align:center; margin-top:30px;">
-                Nenhuma vaga disponível no momento.
-            </p>
-        {% endfor %}
 
+            <p style="margin:10px 0 5px 0;">
+                <strong>Área:</strong> {{ vaga.get_area_display }}
+            </p>
+
+            <p style="color:#555;">
+                {{ vaga.descricao }}
+            </p>
+
+            <div style="margin-top:20px;">
+                {% if vaga.ativa %}
+                    <a href="/vagas/desativar/{{ vaga.id }}/"
+                       style="
+                            background:#e63946;
+                            color:white;
+                            padding:10px 16px;
+                            border-radius:10px;
+                            text-decoration:none;
+                            font-weight:bold;
+                       ">
+                        🚫 Desativar vaga
+                    </a>
+                {% else %}
+                    <a href="/vagas/reativar/{{ vaga.id }}/"
+                       style="
+                            background:#2a9d8f;
+                            color:white;
+                            padding:10px 16px;
+                            border-radius:10px;
+                            text-decoration:none;
+                            font-weight:bold;
+                       ">
+                        🔄 Reativar vaga
+                    </a>
+                {% endif %}
+            </div>
+
+        </div>
+    {% empty %}
+        <p style="color:#999; text-align:center; margin-top:40px;">
+            Nenhuma vaga encontrada.
+        </p>
+    {% endfor %}
+
+    <div style="text-align:center; margin-top:40px;">
+        <a href="/empresa/dashboard/"
+           style="
+                color:#6f2dbd;
+                font-weight:bold;
+                text-decoration:none;
+           ">
+            ⬅ Voltar ao dashboard
+        </a>
     </div>
+
+</div>
 
 </body>
 </html>

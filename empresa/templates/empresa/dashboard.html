@@ -11,101 +11,106 @@
     padding:0;
 ">
 
+<div style="
+    max-width:900px;
+    margin:60px auto;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    position:relative;
+">
+
+    <!-- LOGOUT -->
+    <a href="/empresa/logout/" style="
+        position:absolute;
+        top:20px;
+        right:20px;
+        background:#e63946;
+        color:white;
+        padding:8px 14px;
+        border-radius:10px;
+        text-decoration:none;
+        font-size:14px;
+        font-weight:bold;
+    ">
+        Sair
+    </a>
+
+    <h1 style="color:#6f2dbd; margin-bottom:5px;">
+        Bem-vindo ao painel da empresa 🎉
+    </h1>
+
+    {% if aguardando_aprovacao %}
+        <div style="
+            background:#fff3cd;
+            color:#856404;
+            padding:12px;
+            border-radius:10px;
+            margin:20px 0;
+            font-weight:bold;
+        ">
+            ⏳ Cadastro aguardando aprovação do administrador.
+        </div>
+    {% endif %}
+
+    <p style="color:#666;">
+        Gerencie suas vagas, acompanhe oportunidades e mantenha seus dados atualizados.
+    </p>
+
+    <hr style="margin:30px 0; border:none; border-top:1px solid #eee;">
+
     <div style="
-        max-width:900px;
-        margin:60px auto;
-        background:white;
-        padding:40px;
-        border-radius:20px;
-        box-shadow:0 10px 25px rgba(0,0,0,0.15);
+        display:grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap:20px;
     ">
 
-        <h1 style="color:#6f2dbd; margin-bottom:5px;">
-            Bem-vinda ao painel da empresa 🎉
-        </h1>
-
-        <p style="color:#666; margin-top:0;">
-            Gerencie suas vagas, acompanhe oportunidades e mantenha seus dados atualizados.
-        </p>
-
-        {% if sucesso %}
-            <div style="
-                background:#e7f7ef;
-                color:#2a9d8f;
-                padding:12px;
-                border-radius:10px;
-                margin:20px 0;
-            ">
-                {{ sucesso }}
-            </div>
+        {% if not aguardando_aprovacao %}
+        <a href="/vagas/cadastrar/" style="
+            text-decoration:none;
+            background:#6f2dbd;
+            color:white;
+            padding:25px;
+            border-radius:16px;
+            text-align:center;
+            font-weight:bold;
+        ">
+            ➕<br><br>
+            Cadastrar nova vaga
+        </a>
         {% endif %}
 
-        <hr style="margin:30px 0; border:none; border-top:1px solid #eee;">
-
-        <!-- AÇÕES PRINCIPAIS -->
-        <div style="
-            display:grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap:20px;
+        <a href="/vagas/" style="
+            text-decoration:none;
+            background:#9d4edd;
+            color:white;
+            padding:25px;
+            border-radius:16px;
+            text-align:center;
+            font-weight:bold;
         ">
+            📄<br><br>
+            Minhas vagas
+        </a>
 
-            <!-- CADASTRAR VAGA -->
-            <a href="/vagas/cadastrar/"
-               style="
-                    text-decoration:none;
-                    background:#6f2dbd;
-                    color:white;
-                    padding:25px;
-                    border-radius:16px;
-                    text-align:center;
-                    font-size:16px;
-                    font-weight:bold;
-               ">
-                ➕<br><br>
-                Cadastrar nova vaga
-            </a>
-
-            <!-- MINHAS VAGAS -->
-            <a href="/vagas/"
-               style="
-                    text-decoration:none;
-                    background:#9d4edd;
-                    color:white;
-                    padding:25px;
-                    border-radius:16px;
-                    text-align:center;
-                    font-size:16px;
-                    font-weight:bold;
-               ">
-                📄<br><br>
-                Minhas vagas
-            </a>
-
-            <!-- EDITAR DADOS -->
-            <a href="/empresa/editar/"
-               style="
-                    text-decoration:none;
-                    background:#c77dff;
-                    color:white;
-                    padding:25px;
-                    border-radius:16px;
-                    text-align:center;
-                    font-size:16px;
-                    font-weight:bold;
-               ">
-                ✏️<br><br>
-                Editar dados da empresa
-            </a>
-
-        </div>
-
-        <hr style="margin:40px 0; border:none; border-top:1px solid #eee;">
-
-        <p style="color:#999; text-align:center; font-size:14px;">
-            Aponti Talentos © {{ now|date:"Y" }}
-        </p>
-
+        {% if not aguardando_aprovacao %}
+        <a href="/empresa/editar/" style="
+            text-decoration:none;
+            background:#c77dff;
+            color:white;
+            padding:25px;
+            border-radius:16px;
+            text-align:center;
+            font-weight:bold;
+        ">
+            ✏️<br><br>
+            Editar dados da empresa
+        </a>
+        {% endif %}
     </div>
+
+</div>
 
 </body>
 </html>

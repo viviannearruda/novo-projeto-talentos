@@ -1,6 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import User
 
+
 class Empresa(models.Model):
     user = models.OneToOneField(
         User,
@@ -15,6 +16,9 @@ class Empresa(models.Model):
     descricao = models.TextField()
 
     associada_ecossistema = models.BooleanField(default=False)
+
+    # ✅ NOVO CAMPO
+    aprovada = models.BooleanField(default=False)
 
     def __str__(self):
         return self.nome

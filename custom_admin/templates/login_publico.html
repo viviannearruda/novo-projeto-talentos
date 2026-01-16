@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Aponti Talentos</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #6f2dbd;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* TOPO ROXO */
+        .topbar {
+            background: #6f2dbd;
+            color: white;
+            padding: 16px 30px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* CONTEÚDO CENTRAL */
+        .content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 1100px;
+            padding: 60px 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .logo {
+            margin-bottom: 30px;
+        }
+
+        .subtitle {
+            color: #b692e6;
+            font-size: 15px;
+            margin-bottom: 50px;
+        }
+
+        .profiles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 50px;
+        }
+
+        .profile h3 {
+            color: #6f2dbd;
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .profile p {
+            color: #9d4edd;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 10px;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #6f2dbd;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a23a0;
+        }
+
+        .btn-outline {
+            background: white;
+            color: #6f2dbd;
+            border: 2px solid #6f2dbd;
+        }
+
+        .btn-outline:hover {
+            background: #f4ecff;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- TOPO -->
+<div class="topbar">
+    Aponti Talentos
+</div>
+
+<!-- CONTEÚDO -->
+<div class="content">
+    <div class="card">
+
+        <div class="logo">
+            <img src="/static/custom_admin/logo.png" height="90">
+        </div>
+
+        <div class="subtitle">
+            Selecione o tipo de acesso
+        </div>
+
+        <div class="profiles">
+
+            <!-- ADMIN -->
+            <div class="profile">
+                <h3>Administrador</h3>
+                <p>Acesso administrativo</p>
+                <a href="/admin/login/" class="btn btn-primary">Entrar</a>
+            </div>
+
+            <!-- EMPRESA -->
+            <div class="profile">
+                <h3>Empresa</h3>
+                <p>Empresas associadas</p>
+                <a href="/empresa/cadastro/" class="btn btn-primary">Cadastrar</a>
+                <a href="/empresa/login/" class="btn btn-outline">Entrar</a>
+            </div>
+
+            <!-- CANDIDATO -->
+            <div class="profile">
+                <h3>Candidato</h3>
+                <p>Programa de bolsas</p>
+                <a href="/candidato/cadastro/" class="btn btn-primary">Cadastrar</a>
+                <a href="/candidato/login/" class="btn btn-outline">Entrar</a>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

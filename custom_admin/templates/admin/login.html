@@ -2,197 +2,21 @@
 {% load static %}
 
 {% block content %}
+<h2 style="color:#6f2dbd;">Login do Administrador</h2>
 
-<div style="text-align:center; margin-bottom:40px;">
-    <img src="{% static 'custom_admin/logo.png' %}" style="height:140px;">
-    <h2 style="color:white; margin-top:20px;">
-        Acesso à Plataforma
-    </h2>
-    <p style="color:#e0c3fc;">
-        Selecione o tipo de acesso
-    </p>
-</div>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
 
-<div id="profile-selection" style="
-    display:flex;
-    justify-content:center;
-    gap:30px;
-    flex-wrap:wrap;
-">
-
-    <!-- ADMIN -->
-<div style="
-    background:white;
-    color:#6f2dbd;
-    width:220px;
-    padding:30px;
-    border-radius:20px;
-    text-align:center;
-    font-size:18px;
-    font-weight:bold;
-">
-    Administrador
-    <p style="font-size:14px; font-weight:normal; margin-top:10px;">
-        Acesso administrativo
-    </p>
-
-    <div style="margin-top:20px;">
-        <button onclick="selectProfile('admin')" style="
-    width:100%;
-    background:#6f2dbd;
-    color:white;
-    border:none;
-    padding:12px;
-    border-radius:10px;
-    cursor:pointer;
-    font-size:16px;
-    font-weight:600;
-">
-    Entrar
-</button>
-
-    </div>
-</div>
-
-
-    <!-- EMPRESA -->
-    <div style="
-        background:white;
-        color:#6f2dbd;
-        width:220px;
-        padding:30px;
-        border-radius:20px;
-        text-align:center;
-        font-size:18px;
-        font-weight:bold;
-    ">
-        Empresa
-        <p style="font-size:14px; font-weight:normal; margin-top:10px;">
-            Empresas associadas
-        </p>
-
-        <div style="margin-top:20px;">
-            <a href="/empresa/cadastro/" style="
-                display:block;
-                background:#6f2dbd;
-                color:white;
-                padding:10px;
-                border-radius:10px;
-                text-decoration:none;
-                margin-bottom:10px;
-            ">
-                Cadastrar
-            </a>
-
-            <button onclick="selectProfile('empresa')" style="
-                width:100%;
-                background:white;
-                color:#6f2dbd;
-                border:2px solid #6f2dbd;
-                padding:10px;
-                border-radius:10px;
-                cursor:pointer;
-            ">
-                Entrar
-            </button>
-        </div>
-    </div>
-
-    <!-- CANDIDATO -->
-    <div style="
-        background:white;
-        color:#6f2dbd;
-        width:220px;
-        padding:30px;
-        border-radius:20px;
-        text-align:center;
-        font-size:18px;
-        font-weight:bold;
-    ">
-        Candidato
-        <p style="font-size:14px; font-weight:normal; margin-top:10px;">
-            Programa de bolsas
-        </p>
-
-        <div style="margin-top:20px;">
-            <a href="/candidato/cadastro/" style="
-                display:block;
-                background:#6f2dbd;
-                color:white;
-                padding:10px;
-                border-radius:10px;
-                text-decoration:none;
-                margin-bottom:10px;
-            ">
-                Cadastrar
-            </a>
-
-            <button onclick="selectProfile('candidato')" style="
-                width:100%;
-                background:white;
-                color:#6f2dbd;
-                border:2px solid #6f2dbd;
-                padding:10px;
-                border-radius:10px;
-                cursor:pointer;
-            ">
-                Entrar
-            </button>
-        </div>
-    </div>
-
-</div>
-
-<!-- FORMULÁRIO DE LOGIN -->
-<div id="login-form" style="
-    display:none;
-    max-width:350px;
-    margin:40px auto;
-    background:white;
-    padding:30px;
-    border-radius:20px;
-    color:#333;
-">
-
-    {{ form.non_field_errors }}
-
-    <form method="post">
-        {% csrf_token %}
-
-        <p>
-            {{ form.username.label_tag }}<br>
-            {{ form.username }}
-        </p>
-
-        <p>
-            {{ form.password.label_tag }}<br>
-            {{ form.password }}
-        </p>
-
-        <input type="hidden" name="perfil" id="perfil">
-
-        <button type="submit" style="
-            width:100%;
+    <button type="submit"
+        style="
             background:#6f2dbd;
             color:white;
-            padding:10px;
+            padding:10px 20px;
             border:none;
-            border-radius:10px;
-            font-size:16px;
-            margin-top:10px;
+            border-radius:8px;
         ">
-            Entrar
-        </button>
-    </form>
-
-</div>
-
-<script>
-function selectProfile(profile) {
-    document.getElementById('profile-selection').style.display = 'none';
-    document.getElementById('login-form').style.display = 'block';
-    document.getElementById('perfil').value = profile;
-}
-</script>
-
+        Entrar
+    </button>
+</form>
 {% endblock %}
